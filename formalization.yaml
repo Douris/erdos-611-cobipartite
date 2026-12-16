@@ -1,7 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 # formalization.yaml v0.4, adapted from PalomarTemplate (commit 0b86903f).
-# Every value still marked TEMPLATE needs a human decision before submission.
-# See results/erdos-0611-cb/depot-enonces.md (labo-erdos) for the list.
 version: "v0.4"
 
 project:
@@ -15,17 +13,16 @@ project:
     statement reuses the definitions of Formal Conjectures for Erdős Problem 611.
   # Required nonempty list of name strings or mappings with a nonempty name.
   authors:
-    - "TEMPLATE: formalizer name"
+    - "Oury Balde"
   license: "Apache-2.0"
   responsible_maintainers:
-    - "TEMPLATE: person responsible for this formalization"
+    - "Oury Balde"
 
 classification:
   arxiv: ["math.CO"]
   msc2020: ["05C69", "05C35"]
 
 sources:
-  # Relationship of each source to the proof is a human decision (TEMPLATE).
   - title: "Erdős Problem #611"
     type: "web page"
     id: "https://www.erdosproblems.com/611"
@@ -49,16 +46,21 @@ sources:
     location: "https://arxiv.org/abs/2607.15486"
     relationship: "background"
     note: "Shows that tau is not bounded by a function of c alone for general graphs; their construction is not co-bipartite."
-  - title: "TEMPLATE: exact title of the 21ybv preprint (Zenodo record 24820859)"
+  - title: "Hitting all large maximal cliques: progress on Erdős Problem #611"
     authors:
-      - "TEMPLATE: author name as given on the Zenodo record (GitHub user 21ybv)"
+      - "21ybv (GitHub user)"
     type: "preprint"
     id: "doi:10.5281/zenodo.24820859"
     location: "https://doi.org/10.5281/zenodo.24820859"
-    relationship: "TEMPLATE: formalizes, adapts, independently-proves, background, or other"
-    note: "Not peer reviewed. Its Theorem 5.11 contains the construction behind this statement. TEMPLATE: describe how the Lean proof uses it."
-    license: "TEMPLATE: source license or unknown"
-    author_endorsement: "TEMPLATE: participated, endorsed, no-response, not-contacted, declined, n/a, or other"
+    relationship: "adapts"
+    note: >-
+      Not peer reviewed. The Lean proof adapts its construction: the rook board
+      with reservoirs (Construction 5.1) and the leaf mechanism of the
+      co-bipartite double (Theorem 5.11). The lower bound tau >= k + 1 on the
+      board is proved here by a cyclic-shift argument rather than by following
+      the preprint's proof.
+    license: "unknown"
+    author_endorsement: "not-contacted"
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/257e56652a37ca1bc24f201bb6eb248e558ab8c3/FormalConjectures/ErdosProblems/611.lean"
@@ -86,22 +88,32 @@ status:
 
 automation:
   methods:
-    - method: "TEMPLATE: manual, copilot, agent, autonomous, or other"
-      models: ["TEMPLATE: model names, or replace this list with []"]
-      framework: "TEMPLATE: framework name, or n/a"
-      tool_setup: "TEMPLATE: exact detail, such as AI-assisted, editors, tactics, agents, or other tools used"
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code agent sessions with Lean 4 and Lake (Lean v4.33.1 with Formal
+        Conjectures for the first proof, v4.37.0 with Mathlib only for this
+        project); lake comparator with the toolchain's bundled kernels. Separate
+        sessions for the statement and for the proof.
       cost:
-        wall_time: "TEMPLATE: approximate elapsed effort"
-        spend_usd: "TEMPLATE: amount, subscription-based, or not tracked"
-        hardware: "TEMPLATE: local machine, API-only, or other"
-      prompting_notes: "TEMPLATE: representative prompting notes, or n/a"
-  spend_usd: "TEMPLATE: total amount, subscription-based, or not tracked"
+        wall_time: "about 7 hours of agent sessions, 2026-12-13 to 2026-12-17"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        Sessions followed a written protocol: a hypothesis is logged before each
+        attempt, the prover never edits the committed statement, no sorry and no
+        axiom are allowed, and adversarial self-critique is requested explicitly.
+  spend_usd: "subscription-based"
   notes: >-
-    TEMPLATE: describe the overall human and automation workflow. Known so far:
-    the statement was written by a dedicated formalization session that had no
-    access to the proof, before the proof attempt, and frozen (SHA-256 prefix
-    c41c5128efce2b45 of the Lean v4.33.1 version); it was ported to this project
-    by a second formalization session.
+    Oury Balde chose the target and made every protocol and submission decision.
+    The statement was written by a dedicated formalization session that had no
+    access to any proof idea, committed and frozen before the proof attempt
+    (SHA-256 prefix c41c5128efce2b45 of the Lean v4.33.1 version). A second
+    formalization session ported it to this project (Challenge.lean, SHA-256
+    prefix d13e832388cf6f9f). Separate prover sessions found and checked the
+    proof in Lean v4.33.1, then ported it to Solution.lean in Lean v4.37.0. The
+    prover sessions saw only the committed statement and never edited it.
 
 fidelity:
   divergences: >-
@@ -113,10 +125,19 @@ fidelity:
     which is equivalent to a real bound since tau is an integer.
 
 review:
-  status: "TEMPLATE: honest review status, for example self-assessed"
+  status: "self-assessed"
   reviewers:
-    - "TEMPLATE: reviewer name, or none"
-  notes: "TEMPLATE: describe statement audits and mathematical review performed"
+    - "none"
+  notes: >-
+    No external mathematical review. Statement audits: the formalization
+    session checked Challenge.lean against the frozen statement (definitional
+    equality, and identical structural fingerprints of the elaborated
+    statements in Lean v4.33.1, v4.34.1 and v4.37.0) and checked that the five
+    copied definitions match Formal Conjectures at commit 257e5665 verbatim.
+    Proof checks: lake comparator accepts Solution.lean against Challenge.lean
+    with only propext, Quot.sound and Classical.choice; locally it was also
+    replayed by the paranoid Lean checker, lean4lean, nanoda, con-ron and
+    con-leche.
 
 alignment:
   namespace: "Erdos611"
@@ -124,7 +145,13 @@ alignment:
     - source: "Negation of CB-strong, the bounded form of the co-bipartite case of Erdős Problem 611 (part i)"
       lean: "Erdos611.erdos_611.variants.cobipartite_bounded"
       module: "Challenge"
-      status: "TEMPLATE: proved, partial, adapted, or other honest description"
-      note: "TEMPLATE: explain the correspondence and any qualifications"
+      status: "proved"
+      note: >-
+        The Lean theorem is the negation of CB-strong with every quantifier kept
+        inside. It is proved for c = 1/8 with the co-bipartite double of the
+        2k x k rook board with reservoirs of size k (8k^2 vertices, maximal
+        cliques of size at least k^2, tau at least k + 1). It does not settle
+        Erdős Problem 611 (part i), neither in general nor for co-bipartite
+        graphs.
 
-acknowledgements: "Formal Conjectures (google-deepmind/formal-conjectures) for the copied definitions; Mathlib. TEMPLATE: other libraries, tools, and people to credit"
+acknowledgements: "Formal Conjectures (google-deepmind/formal-conjectures) for the copied definitions; Mathlib; the preprint by the GitHub user 21ybv for the construction; PalomarTemplate and lake comparator."
