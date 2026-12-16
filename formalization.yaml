@@ -1,0 +1,130 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4, adapted from PalomarTemplate (commit 0b86903f).
+# Every value still marked TEMPLATE needs a human decision before submission.
+# See results/erdos-0611-cb/depot-enonces.md (labo-erdos) for the list.
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 611, co-bipartite case: no bound depending only on c"
+  description: >-
+    For a graph G, tau(G) is the least number of vertices meeting every maximal
+    clique of G. This project proves in Lean 4 that for co-bipartite graphs
+    (graphs whose vertex set is the union of two cliques), tau(G) is not bounded
+    by a constant depending only on c when every maximal clique has at least cn
+    vertices. This is a special case related to Erdős Problem 611 (part i). The
+    statement reuses the definitions of Formal Conjectures for Erdős Problem 611.
+  # Required nonempty list of name strings or mappings with a nonempty name.
+  authors:
+    - "TEMPLATE: formalizer name"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "TEMPLATE: person responsible for this formalization"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C35"]
+
+sources:
+  # Relationship of each source to the proof is a human decision (TEMPLATE).
+  - title: "Erdős Problem #611"
+    type: "web page"
+    id: "https://www.erdosproblems.com/611"
+    location: "https://www.erdosproblems.com/611"
+    relationship: "background"
+    note: "Problem statement of part i; the theorem here is a related special case, not the problem itself."
+  - title: "Covering the cliques of a graph with vertices"
+    authors:
+      - "Paul Erdős"
+      - "Tibor Gallai"
+      - "Zsolt Tuza"
+    type: "article"
+    location: "Discrete Mathematics (1992), 279-289"
+    relationship: "background"
+  - title: "Hitting all maximal independent sets in c-hollow graphs"
+    authors:
+      - "Joshua Cooper"
+      - "Isaiah Hollars"
+    type: "paper"
+    id: "arXiv:2607.15486"
+    location: "https://arxiv.org/abs/2607.15486"
+    relationship: "background"
+    note: "Shows that tau is not bounded by a function of c alone for general graphs; their construction is not co-bipartite."
+  - title: "TEMPLATE: exact title of the 21ybv preprint (Zenodo record 24820859)"
+    authors:
+      - "TEMPLATE: author name as given on the Zenodo record (GitHub user 21ybv)"
+    type: "preprint"
+    id: "doi:10.5281/zenodo.24820859"
+    location: "https://doi.org/10.5281/zenodo.24820859"
+    relationship: "TEMPLATE: formalizes, adapts, independently-proves, background, or other"
+    note: "Not peer reviewed. Its Theorem 5.11 contains the construction behind this statement. TEMPLATE: describe how the Lean proof uses it."
+    license: "TEMPLATE: source license or unknown"
+    author_endorsement: "TEMPLATE: participated, endorsed, no-response, not-contacted, declined, n/a, or other"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/257e56652a37ca1bc24f201bb6eb248e558ab8c3/FormalConjectures/ErdosProblems/611.lean"
+    relationship: "builds-on"
+    note: >-
+      The definitions cliqueSizes, IsBigMaximalClique, IsCliqueTransversal,
+      cliqueTransversalNumber (FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Clique.lean)
+      and AllMaximalCliquesAtLeast (FormalConjectures/ErdosProblems/611.lean) are copied
+      verbatim from this commit into Challenge.lean.
+
+status:
+  scope: >-
+    Challenge.lean states one theorem,
+    Erdos611.erdos_611.variants.cobipartite_bounded: it is false that for every
+    c > 0 there is K such that every co-bipartite graph on n vertices whose
+    maximal cliques all have at least cn vertices has tau(G) <= K. Erdős Problem
+    611 itself (part i, tau(G) = o(n)) is not formalized as proved, neither in
+    general nor for co-bipartite graphs; the co-bipartite case of part i remains
+    open. tau ignores maximal cliques with one vertex, as in Formal Conjectures.
+  # Counts for Solution.lean (the deliberate Challenge sorry is excluded): no sorry,
+  # no axiom declared; #print axioms gives only propext, Classical.choice, Quot.sound.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "TEMPLATE: manual, copilot, agent, autonomous, or other"
+      models: ["TEMPLATE: model names, or replace this list with []"]
+      framework: "TEMPLATE: framework name, or n/a"
+      tool_setup: "TEMPLATE: exact detail, such as AI-assisted, editors, tactics, agents, or other tools used"
+      cost:
+        wall_time: "TEMPLATE: approximate elapsed effort"
+        spend_usd: "TEMPLATE: amount, subscription-based, or not tracked"
+        hardware: "TEMPLATE: local machine, API-only, or other"
+      prompting_notes: "TEMPLATE: representative prompting notes, or n/a"
+  spend_usd: "TEMPLATE: total amount, subscription-based, or not tracked"
+  notes: >-
+    TEMPLATE: describe the overall human and automation workflow. Known so far:
+    the statement was written by a dedicated formalization session that had no
+    access to the proof, before the proof attempt, and frozen (SHA-256 prefix
+    c41c5128efce2b45 of the Lean v4.33.1 version); it was ported to this project
+    by a second formalization session.
+
+fidelity:
+  divergences: >-
+    The theorem is the negation, with every quantifier kept inside, of a
+    statement (CB-strong) that is not an Erdős problem: it is a strengthening of
+    the co-bipartite case of Erdős Problem 611 (part i). tau(G) ignores maximal
+    cliques with one vertex (inherited from Formal Conjectures); in a
+    co-bipartite graph such a clique forces n <= 1/c. K is a natural number,
+    which is equivalent to a real bound since tau is an integer.
+
+review:
+  status: "TEMPLATE: honest review status, for example self-assessed"
+  reviewers:
+    - "TEMPLATE: reviewer name, or none"
+  notes: "TEMPLATE: describe statement audits and mathematical review performed"
+
+alignment:
+  namespace: "Erdos611"
+  statements:
+    - source: "Negation of CB-strong, the bounded form of the co-bipartite case of Erdős Problem 611 (part i)"
+      lean: "Erdos611.erdos_611.variants.cobipartite_bounded"
+      module: "Challenge"
+      status: "TEMPLATE: proved, partial, adapted, or other honest description"
+      note: "TEMPLATE: explain the correspondence and any qualifications"
+
+acknowledgements: "Formal Conjectures (google-deepmind/formal-conjectures) for the copied definitions; Mathlib. TEMPLATE: other libraries, tools, and people to credit"
